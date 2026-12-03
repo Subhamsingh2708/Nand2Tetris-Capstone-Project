@@ -1,76 +1,138 @@
-// Box.asm for K = 26
-// Box starts at row 26 (address 16384 + 32*26 = 17216)
-// Width: 3 words = 48 pixels  ((26 mod 4) + 1 = 3)
-// Height: 20 rows (rows 26..45)
+// Box.asm
+// Draw a 16x16 box starting at row 26
+// Screen base address = 16384
+// Row 26 address = 17216
 
-(MAIN)
-@KBD
-D=M
-@SET_BLACK
-D;JNE      // If any key is pressed, jump to SET_BLACK
-
-// If no key, fill = 0 (white)
-@0
-D=A
-@fill
-M=D
-@DRAW
-0;JMP
-
-(SET_BLACK)
-// If key pressed, fill = -1 (black)
-@1
-D=-A
-@fill
-M=D
-
-(DRAW)
-// Set starting address
 @17216
 D=A
-@ptr
+@SCREEN
 M=D
 
-// Set row counter to 20
-@20
-D=A
-@row_count
-M=D
-
-(DRAW_ROW)
-// Words per row = 3
-@3
-D=A
-@col_count
-M=D
-
-(DRAW_COL)
-// Draw one word (16 pixels)
-@fill
-D=M
-@ptr
+// Row 26
+@SCREEN
 A=M
-M=D
-@ptr
-M=M+1      // next word in the row
+M=-1
 
-@col_count
-M=M-1
-D=M
-@DRAW_COL
-D;JGT      // more words in this row?
-
-// Move pointer to start of next row: 32 - 3 = 29
-@29
+// Row 27
+@SCREEN
+A=M
 D=A
-@ptr
-M=M+D
+@32
+A=D+A
+M=-1
 
-@row_count
-M=M-1
-D=M
-@DRAW_ROW
-D;JGT      // more rows?
+// Row 28
+@SCREEN
+A=M
+D=A
+@64
+A=D+A
+M=-1
 
-@MAIN
+// Row 29
+@SCREEN
+A=M
+D=A
+@96
+A=D+A
+M=-1
+
+// Row 30
+@SCREEN
+A=M
+D=A
+@128
+A=D+A
+M=-1
+
+// Row 31
+@SCREEN
+A=M
+D=A
+@160
+A=D+A
+M=-1
+
+// Row 32
+@SCREEN
+A=M
+D=A
+@192
+A=D+A
+M=-1
+
+// Row 33
+@SCREEN
+A=M
+D=A
+@224
+A=D+A
+M=-1
+
+// Row 34
+@SCREEN
+A=M
+D=A
+@256
+A=D+A
+M=-1
+
+// Row 35
+@SCREEN
+A=M
+D=A
+@288
+A=D+A
+M=-1
+
+// Row 36
+@SCREEN
+A=M
+D=A
+@320
+A=D+A
+M=-1
+
+// Row 37
+@SCREEN
+A=M
+D=A
+@352
+A=D+A
+M=-1
+
+// Row 38
+@SCREEN
+A=M
+D=A
+@384
+A=D+A
+M=-1
+
+// Row 39
+@SCREEN
+A=M
+D=A
+@416
+A=D+A
+M=-1
+
+// Row 40
+@SCREEN
+A=M
+D=A
+@448
+A=D+A
+M=-1
+
+// Row 41
+@SCREEN
+A=M
+D=A
+@480
+A=D+A
+M=-1
+
+(END)
+@END
 0;JMP
